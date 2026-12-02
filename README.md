@@ -20,10 +20,11 @@ brew install --cask keithxc/tap/tio-gui
 brew install --cask keithxc/tap/floatingball
 ```
 
-Or tap once and install by short name:
+Or tap once and install by short name (on Homebrew 7+, run `brew trust keithxc/tap` if prompted to trust third-party taps):
 
 ```sh
 brew tap keithxc/tap
+brew trust keithxc/tap   # Homebrew 7+
 brew install --cask silex deskport tio-gui floatingball
 ```
 
