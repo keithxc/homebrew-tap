@@ -4,8 +4,7 @@ cask "tio-gui" do
   version "1.0.1"
   sha256 "45976323be0c680d762c3d81e61e034a496104e4afe09694ffa5366afeb3923c"
 
-  url "https://github.com/keithxc/tio-gui/releases/download/v#{version}/tio-gui-#{version}-macos-#{arch}.zip",
-      verified: "github.com/keithxc/tio-gui/"
+  url "https://github.com/keithxc/tio-gui/releases/download/v#{version}/tio-gui-#{version}-macos-#{arch}.zip"
   name "tio-gui"
   desc "Native serial terminal desktop app for UART, USB-serial, and RS-485"
   homepage "https://keithxc.github.io/tio-gui/"
@@ -16,17 +15,15 @@ cask "tio-gui" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "tio-gui.app"
+  binary "#{staged_path}/tio-gui.wrapper.sh", target: "tio-gui"
 
-  shimscript = "#{staged_path}/tio-gui.wrapper.sh"
-  binary shimscript, target: "tio-gui"
-
-  preflight do
-    File.write shimscript, <<~EOS
+  preflight_steps do
+    write_file "{{staged_path}}/tio-gui.wrapper.sh", <<~EOS
       #!/bin/sh
-      exec '#{appdir}/tio-gui.app/Contents/MacOS/tio-gui' "$@"
+      exec '{{appdir}}/tio-gui.app/Contents/MacOS/tio-gui' "$@"
     EOS
   end
 

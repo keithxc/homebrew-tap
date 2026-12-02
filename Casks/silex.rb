@@ -4,11 +4,10 @@ cask "silex" do
   version "1.0.3"
   sha256 "d197e1cd7addc7747a6e45c794f7e417df3c8c76b3a077f69461e9618375068a"
 
-  url "https://github.com/keithxc/silexnib/releases/download/v#{version}/Silex-#{version}-macos-#{arch}.zip",
-      verified: "github.com/keithxc/silexnib/"
+  url "https://github.com/keithxc/silexnib/releases/download/v#{version}/Silex-#{version}-macos-#{arch}.zip"
   name "SilexNib"
   name "Silex"
-  desc "Pure-native offline Markdown, daily notes, EPUB/PDF books, handwriting, and P2P sync"
+  desc "Offline Markdown, daily notes, EPUB/PDF reader, handwriting, and P2P sync"
   homepage "https://keithxc.github.io/silexnib/"
 
   livecheck do
@@ -17,24 +16,20 @@ cask "silex" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Silex.app"
+  binary "#{staged_path}/silex.wrapper.sh", target: "silex"
+  binary "#{staged_path}/silex-syncd.wrapper.sh", target: "silex-syncd"
 
-  shimscript = "#{staged_path}/silex.wrapper.sh"
-  syncd_shimscript = "#{staged_path}/silex-syncd.wrapper.sh"
-
-  binary shimscript, target: "silex"
-  binary syncd_shimscript, target: "silex-syncd"
-
-  preflight do
-    File.write shimscript, <<~EOS
+  preflight_steps do
+    write_file "{{staged_path}}/silex.wrapper.sh", <<~EOS
       #!/bin/sh
-      exec '#{appdir}/Silex.app/Contents/MacOS/silex' "$@"
+      exec '{{appdir}}/Silex.app/Contents/MacOS/silex' "$@"
     EOS
-    File.write syncd_shimscript, <<~EOS
+    write_file "{{staged_path}}/silex-syncd.wrapper.sh", <<~EOS
       #!/bin/sh
-      exec '#{appdir}/Silex.app/Contents/MacOS/silex-syncd' "$@"
+      exec '{{appdir}}/Silex.app/Contents/MacOS/silex-syncd' "$@"
     EOS
   end
 

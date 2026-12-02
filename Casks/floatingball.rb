@@ -4,10 +4,9 @@ cask "floatingball" do
   version "0.3.0"
   sha256 "9b9f8ef5f1baefd044bf6365f77d4460852e70c556676c7c9f39657ae004257c"
 
-  url "https://github.com/keithxc/floatingball/releases/download/v#{version}/FloatingBall-#{version}-macos-#{arch}.zip",
-      verified: "github.com/keithxc/floatingball/"
+  url "https://github.com/keithxc/floatingball/releases/download/v#{version}/FloatingBall-#{version}-macos-#{arch}.zip"
   name "FloatingBall"
-  desc "Touch-first floating orb, Liquid Glass Control Center, App Launcher, and Quick Deck"
+  desc "Touch-first floating orb, Liquid Glass Control Center, and App Launcher"
   homepage "https://keithxc.github.io/floatingball/"
 
   livecheck do
@@ -16,23 +15,21 @@ cask "floatingball" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "FloatingBall.app"
+  binary "#{staged_path}/floatingball.wrapper.sh", target: "floatingball"
 
-  shimscript = "#{staged_path}/floatingball.wrapper.sh"
-  binary shimscript, target: "floatingball"
-
-  preflight do
-    File.write shimscript, <<~EOS
+  preflight_steps do
+    write_file "{{staged_path}}/floatingball.wrapper.sh", <<~EOS
       #!/bin/sh
-      exec '#{appdir}/FloatingBall.app/Contents/MacOS/FloatingBall' "$@"
+      exec '{{appdir}}/FloatingBall.app/Contents/MacOS/FloatingBall' "$@"
     EOS
   end
 
   zap trash: [
-    "~/Library/Caches/FloatingBall",
     "~/Library/Caches/dev.floatingball.FloatingBall",
+    "~/Library/Caches/FloatingBall",
     "~/Library/Preferences/com.floatingball.FloatingBall.plist",
     "~/Library/Preferences/dev.floatingball.FloatingBall.plist",
   ]
