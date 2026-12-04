@@ -39,7 +39,7 @@ brew uninstall --cask silex
 
 | Cask | App | Latest | macOS Requirement | CLI Commands | Website |
 | --- | --- | :---: | :---: | --- | --- |
-| `silex` | **Silex** (`Silex.app`) | `1.0.4` | Apple Silicon · macOS 14+ | `silex`, `silex-syncd` | [keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/) |
+| `silex` | **Silex** (`Silex.app`) | `1.0.5` | Apple Silicon · macOS 14+ | `silex`, `silex-syncd` | [keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/) |
 | `deskport` | **DeskPort** (`DeskPort.app`) | `2.9.3` | Apple Silicon · macOS 26+ | `deskport` | [keithxc.github.io/deskport](https://keithxc.github.io/deskport/) |
 | `tio-gui` | **tio-gui** (`tio-gui.app`) | `1.0.1` | Apple Silicon · macOS 26+ | `tio-gui` | [keithxc.github.io/tio-gui](https://keithxc.github.io/tio-gui/) |
 | `floatingball` | **FloatingBall** (`FloatingBall.app`) | `0.3.0` | Apple Silicon · macOS 14+ | `floatingball` | [keithxc.github.io/floatingball](https://keithxc.github.io/floatingball/) |
