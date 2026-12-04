@@ -7,7 +7,7 @@ Official [Homebrew](https://brew.sh/) tap for macOS Apple Silicon (arm64) deskto
 Install any app directly without running `brew tap` first:
 
 ```sh
-# SilexNib — Offline Markdown, Daily Notes, EPUB/PDF Books, Handwriting & mTLS 1.3 Sync
+# Silex — Offline Markdown, Daily Notes, EPUB/PDF Books, Handwriting & mTLS 1.3 Sync
 brew install --cask keithxc/tap/silex
 
 # DeskPort — Pure-Native Remote Desktop Viewer & Host with 5K Virtual Display
@@ -39,7 +39,7 @@ brew uninstall --cask silex
 
 | Cask | App | Latest | macOS Requirement | CLI Commands | Website |
 | --- | --- | :---: | :---: | --- | --- |
-| `silex` | **SilexNib** (`Silex.app`) | `1.0.4` | Apple Silicon · macOS 14+ | `silex`, `silex-syncd` | [keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/) |
+| `silex` | **Silex** (`Silex.app`) | `1.0.4` | Apple Silicon · macOS 14+ | `silex`, `silex-syncd` | [keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/) |
 | `deskport` | **DeskPort** (`DeskPort.app`) | `2.9.3` | Apple Silicon · macOS 26+ | `deskport` | [keithxc.github.io/deskport](https://keithxc.github.io/deskport/) |
 | `tio-gui` | **tio-gui** (`tio-gui.app`) | `1.0.1` | Apple Silicon · macOS 26+ | `tio-gui` | [keithxc.github.io/tio-gui](https://keithxc.github.io/tio-gui/) |
 | `floatingball` | **FloatingBall** (`FloatingBall.app`) | `0.3.0` | Apple Silicon · macOS 14+ | `floatingball` | [keithxc.github.io/floatingball](https://keithxc.github.io/floatingball/) |
