@@ -1,8 +1,8 @@
 cask "silex" do
   arch arm: "arm64"
 
-  version "1.0.8"
-  sha256 "42ca49505a933ed7b825feb2ccfc06db9c2d35b5b6aff721609a1a9d14cb56fe"
+  version "1.0.9"
+  sha256 "af2244d6b323e687b4b221ca16e7230f0997cbbb59cbb24be7f52a8fa24714c2"
 
   url "https://github.com/keithxc/silexnib/releases/download/v#{version}/Silex-#{version}-macos-#{arch}.zip"
   name "Silex"
