@@ -1,8 +1,8 @@
 cask "deskport" do
   arch arm: "arm64"
 
-  version "2.9.5"
-  sha256 "5fa294c92464527c42cb06732cf6550e53348d1aa0dd283896ff1b13654ac017"
+  version "2.9.8"
+  sha256 "f603dd7a32be0a024275359b8b0e58ee5c3b2fe31cce73213c241b758dc431e5"
 
   url "https://github.com/keithxc/deskport/releases/download/v#{version}/DeskPort-#{version}-macos-#{arch}.zip"
   name "DeskPort"
