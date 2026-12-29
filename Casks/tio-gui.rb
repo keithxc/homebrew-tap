@@ -1,8 +1,8 @@
 cask "tio-gui" do
   arch arm: "arm64"
 
-  version "1.1.1"
-  sha256 "1b7f7e0486beb60d63e1bd47063420c8a836cf68cee268a7dc1e60a02e9e2ac6"
+  version "1.1.2"
+  sha256 "dabeb87204c1e0b5a2256b6072ce39cfd742d14f3764bb0665b407d875b930bb"
 
   url "https://github.com/keithxc/tio-gui/releases/download/v#{version}/tio-gui-#{version}-macos-#{arch}.zip"
   name "tio-gui"
